@@ -1,0 +1,22 @@
+const { chromium, devices } = require('/opt/npm-tools/node_modules/playwright');
+(async()=>{
+  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+  const ctx=await browser.newContext({...devices['iPhone 13'],colorScheme:'light'});
+  const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(e.message));page.on('console',m=>{if(m.type()==='error')errs.push(m.text());});
+  const failed=[];page.on('requestfailed',r=>failed.push(r.url()));
+  await page.goto('http://localhost:8765/');
+  await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForTimeout(1200);
+  const info=await page.evaluate(async()=>({fonts:[...document.fonts].filter(f=>f.status==='loaded').length,sw:!!(await navigator.serviceWorker.getRegistration()),manifest:document.querySelector('link[rel=manifest]').href,cached:(await caches.keys()),n:DATA.puzzles.length}));
+  console.log(JSON.stringify(info));
+  await page.screenshot({path:'/home/claude/kalava/test/shots/pwa-home.png'});
+  await ctx.setOffline(true);
+  await page.reload();await page.waitForTimeout(800);
+  const off=await page.evaluate(()=>({title:document.title,swatches:document.querySelectorAll('.sw').length,hosted:HOSTED,sizes:document.querySelectorAll('.sz').length,fontOK:document.fonts.check('700 20px Onest')&&document.fonts.check('700 20px Piazzolla')}));
+  console.log('offline reload:',JSON.stringify(off));
+  await page.click('.sz[data-new="13"]');await page.waitForTimeout(700);console.log('offline endless:',JSON.stringify(await page.evaluate(()=>({hash:location.hash,n:G.m.n,how:!$('sheet').hidden}))));await page.evaluate(()=>closeSheet());await page.waitForTimeout(300);await page.screenshot({path:'/home/claude/kalava/test/shots/pwa-endless.png'});
+  await page.evaluate(()=>{S.seenHow=true;go(11);});await page.waitForTimeout(500);
+  await page.evaluate(()=>{const e=G.m.ents.find(x=>x.s==='kalava');for(let j=0;j<e.cells.length;j++){select(e.cells[j],e.d);put(e.ans[j]);}select(e.cells[0],e.d);});await page.waitForTimeout(600);
+  await page.screenshot({path:'/home/claude/kalava/test/shots/pwa-game.png'});
+  console.log('errors',errs,'failed',failed);
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});

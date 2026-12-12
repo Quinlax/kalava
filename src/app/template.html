@@ -15,18 +15,18 @@
      Everything else stays quiet: a cool silk-grey ground, indigo ink, saffron for the cursor and the one main action.
      Type: Piazzolla (titles, clues) with Onest (letters, controls). Phone-first column; wide screens put the clue lists beside the board. */
   --ground:#ECEBF1; --surface:#FFFFFF; --ink:#181C48; --ink2:#62678F; --line:#DAD9E5; --press:rgba(24,28,72,.08);
-  --tray:#0A0C26; --veil:rgba(10,12,38,.92); --tile:#FBF6EA; --tink:#181C48; --tnum:#70749A; --thi:rgba(255,255,255,.75); --inw:#FFE08F;
+  --tray:#0A0C26; --veil:#0A0C26; --wash:rgba(251,246,234,.55); --washI:rgba(255,222,130,.86); --tile:#FBF6EA; --tink:#181C48; --tnum:#4E5382; --thi:rgba(255,255,255,.75); --inw:#FFE08F;
   --hot:#F2B01E; --onhot:#181C48; --err:#C8203A; --key:#FFFFFF; --keysp:#F3EDDA; --keyedge:#C6C5D6; --shadow:24,28,72;
   --fd:"Piazzolla",Georgia,"Times New Roman",serif; --f:"Onest","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ground:#0C0F2E; --surface:#191E50; --ink:#F2ECDC; --ink2:#A3A8D0; --line:#2C3374; --press:rgba(255,255,255,.09);
-  --tray:#05071C; --veil:rgba(5,7,28,.92); --tile:#283070; --tink:#F2ECDC; --tnum:#A9AED6; --thi:rgba(255,255,255,.1); --inw:#4652B4;
+  --tray:#05071C; --veil:#05071C; --wash:rgba(36,43,104,.66); --washI:rgba(78,90,190,.9); --tile:#283070; --tink:#F2ECDC; --tnum:#A9AED6; --thi:rgba(255,255,255,.1); --inw:#4652B4;
   --err:#FF7183; --key:#232A66; --keysp:#2F377E; --keyedge:#070920; --shadow:0,0,0; color-scheme:dark}}
 :root[data-theme="dark"]{
   --ground:#0C0F2E; --surface:#191E50; --ink:#F2ECDC; --ink2:#A3A8D0; --line:#2C3374; --press:rgba(255,255,255,.09);
-  --tray:#05071C; --veil:rgba(5,7,28,.92); --tile:#283070; --tink:#F2ECDC; --tnum:#A9AED6; --thi:rgba(255,255,255,.1); --inw:#4652B4;
+  --tray:#05071C; --veil:#05071C; --wash:rgba(36,43,104,.66); --washI:rgba(78,90,190,.9); --tile:#283070; --tink:#F2ECDC; --tnum:#A9AED6; --thi:rgba(255,255,255,.1); --inw:#4652B4;
   --err:#FF7183; --key:#232A66; --keysp:#2F377E; --keyedge:#070920; --shadow:0,0,0; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -159,14 +159,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .c{position:relative;z-index:1;display:grid;place-items:center;min-width:0;min-height:0}
 .c:not(.blk)::before,.c:not(.blk)::after{content:"";position:absolute;inset:var(--g);border-radius:var(--r);transition:transform .14s ease,background-color .14s ease}
 .c:not(.blk)::before{background:var(--tile);box-shadow:inset 0 1px 0 var(--thi),inset 0 -1.5px 0 rgba(0,0,0,.13)}
-.c:not(.blk)::after{z-index:1;opacity:0;pointer-events:none;inset:0;border-radius:0;background-color:var(--kc);background-image:var(--cloth);
-  background-size:calc(var(--cs)*var(--n)) calc(var(--cs)*var(--n));
-  background-position:calc(-1*var(--col)*var(--cs)) calc(-1*var(--row)*var(--cs))}
+.c:not(.blk)::after{z-index:1;opacity:0;pointer-events:none;inset:0;border-radius:0;background-color:var(--kc);
+  background-image:linear-gradient(var(--wash),var(--wash)),var(--soft,none);
+  background-size:100% 100%,calc(var(--cs)*var(--n)) calc(var(--cs)*var(--n));
+  background-position:0 0,calc(-1*var(--col)*var(--cs)) calc(-1*var(--row)*var(--cs))}
 .c.wov::after{opacity:1}
+.c.wov.inw::after{background-image:linear-gradient(var(--washI),var(--washI)),var(--soft,none)}
+.c.wov.cur::after{opacity:0}
 .tray.done .c::before{opacity:0}
+.tray.done .c:not(.blk)::after{transition:opacity .6s ease}
+.tray.bare .c::after{opacity:0}
 .c .l,.c .n,.tq,.c .rv{transition:opacity .5s ease}
 .tray.bare .c .l,.tray.bare .c .n,.tray.bare .tq,.tray.bare .c .rv{opacity:0}
-.c .n{position:absolute;top:calc(var(--g) + var(--cs)*.05);left:calc(var(--g) + var(--cs)*.08);font-size:calc(var(--cs)*.255);line-height:1;font-weight:600;font-style:normal;color:var(--tnum);z-index:2}
+.c .n{position:absolute;top:calc(var(--g) + var(--cs)*.05);left:calc(var(--g) + var(--cs)*.08);font-size:calc(var(--cs)*.28);line-height:1;font-weight:650;font-style:normal;color:var(--tnum);z-index:2}
 .c .l{position:relative;z-index:2;display:inline-block;font-size:calc(var(--cs)*.56);font-weight:700;line-height:1;margin-top:calc(var(--cs)*.13);color:var(--tink)}
 .c .l.w2{font-size:calc(var(--cs)*.5);transform:scaleX(.76);letter-spacing:-.01em}
 .c .l.ap{font-size:calc(var(--cs)*.53);margin-left:calc(var(--cs)*.05)}
@@ -175,16 +180,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .c.q{z-index:4}
 .c.cur::before{background:var(--hot);transform:scale(1.1);box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55)}
 .c.cur .l,.c.cur .n{color:var(--onhot)}
-.c{--ks:.06em 0 0 var(--ko),-.06em 0 0 var(--ko),0 .06em 0 var(--ko),0 -.06em 0 var(--ko),.045em .045em 0 var(--ko),-.045em -.045em 0 var(--ko),.045em -.045em 0 var(--ko),-.045em .045em 0 var(--ko),0 0 .14em var(--ko),0 0 .22em var(--ko)}
-.c.wov .l,.c.wov .n{color:var(--kt);text-shadow:var(--ks)}
-.c.wov .n{opacity:.82}
-.c.wov.inw::after{box-shadow:inset 0 0 0 2px #FFF9EA,inset 0 0 0 3.5px rgba(10,8,24,.5)}
-.c.wov.cur::after{transform:scale(1.1);border-radius:var(--r);box-shadow:inset 0 0 0 2.5px var(--hot),inset 0 0 0 4px rgba(10,8,24,.5),0 4px 12px rgba(0,0,0,.5)}
+.c.wov .n{color:var(--tink);opacity:.8}
+.c.wov.cur .n{color:var(--onhot);opacity:1}
 .c.bad .l{color:var(--err);text-decoration:line-through;text-decoration-thickness:2px}
 .c .rv{display:none}
 .c.rev .rv{display:block;position:absolute;z-index:2;top:calc(var(--g) + var(--cs)*.09);right:calc(var(--g) + var(--cs)*.09);width:calc(var(--cs)*.13);height:calc(var(--cs)*.13);border-radius:50%;background:var(--tnum)}
 .c.cur.rev .rv{background:var(--onhot)}
-.c.wov.rev .rv{background:var(--kt);opacity:.8}
+.c.wov.rev .rv{background:var(--tink);opacity:.6}
 .tq{position:absolute;z-index:4;width:calc(var(--cs)*.38);height:calc(var(--cs)*.38);border-radius:50%;background:var(--hot);color:var(--onhot);box-shadow:0 0 0 1.5px var(--tray);pointer-events:none;overflow:hidden}
 .tq::before{content:"ʼ";position:absolute;left:0;right:0;top:calc(var(--cs)*.025);text-align:center;font-size:calc(var(--cs)*.52);font-weight:800;line-height:1}
 .tq.a{right:0;top:50%;transform:translate(50%,-50%)}
@@ -192,10 +194,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* a solved word turns its tiles over, one after another */
 .c.anim{animation:flip .54s var(--d,0ms) cubic-bezier(.45,0,.25,1) both}
 .c.anim::after{animation:shw .54s var(--d,0ms) linear both}
-.c.anim .l,.c.anim .n{animation:ink .54s var(--d,0ms) linear both}
 @keyframes flip{0%{transform:none}50%{transform:rotateX(90deg)}100%{transform:none}}
 @keyframes shw{0%,49.9%{opacity:0}50%,100%{opacity:1}}
-@keyframes ink{0%,49.9%{color:var(--tink);text-shadow:none}50%,100%{color:var(--kt);text-shadow:var(--ks)}}
 .tray.cele .c .l{animation:pop .5s calc((var(--row) + var(--col))*34ms) ease-out both}
 @keyframes pop{0%{scale:1}45%{scale:1.3}100%{scale:1}}
 .cluebar{display:flex;align-items:stretch;margin:10px 8px 8px;background:var(--surface);border-radius:18px;min-height:74px;box-shadow:0 0 0 1px var(--line),0 14px 24px -20px rgba(var(--shadow),.6)}
@@ -388,7 +388,7 @@ const T={
   how1:'Katakni bosing va javobni tering. Oʻsha katakni yana bossangiz, yoʻnalish almashadi: eniga yoki boʻyiga.',
   how2:'Oʻ, Gʻ, Sh va Ch bitta katakka yoziladi. Ng esa ikkita katak: N va G.',
   how3:'Tutuq belgisi yozilmaydi, u kataklar orasida tayyor turadi. Masalan, sanʼat: S, A, N, A, T.',
-  how4:'Soʻz toʻgʻri chiqsa, kataklari aylanib, ostidagi atlas koʻrinadi. Hammasi yechilganda mato butunlay ochiladi.',
+  how4:'Soʻz toʻgʻri chiqsa, kataklari aylanib, atlas rangiga kiradi. Hammasi yechilganda mato butunlay ochiladi.',
   how5:'Qiynalsangiz, yuqoridagi uch nuqtani bosing: harf yoki soʻzni ochib beradi.',
   daily:'Kun krossvordi',endless:'Cheksiz krossvordlar',themed:'Mavzuli krossvordlar',szS:'Kichik',szM:'Oʻrta',szL:'Katta',
   fam:{gul:'Gul',abr:'Abr',oy:'Oy',shona:'Shona',bodom:'Bodom',tumor:'Tumor'},
@@ -485,7 +485,7 @@ function ikat(cv,spec,W,H){
   ctx.putImageData(img,0,0);
   ctx.globalAlpha=.3;ctx.drawImage(cv,0,1);ctx.drawImage(cv,0,-1);ctx.globalAlpha=1; // dye wicks along the warp
 }
-const CV=new Map(),URLS=new Map(),JOBS=[];let pumping=false;
+const CV=new Map(),URLS=new Map(),SOFT=new Map(),JOBS=[];let pumping=false;
 function cloth(pz,W,H){const k=pz.id+':'+W+'x'+H;let c=CV.get(k);if(!c){c=document.createElement('canvas');ikat(c,pz.cloth,W,H);CV.set(k,c);}return c;}
 function later(fn){JOBS.push(fn);if(!pumping){pumping=true;setTimeout(pump,0);}}
 function pump(){const fn=JOBS.shift();if(!fn){pumping=false;return;}try{fn();}catch(e){}setTimeout(pump,0);}
@@ -498,13 +498,15 @@ document.addEventListener('animationend',ev=>{if(ev.animationName==='fadein'&&ev
   else if(ev.animationName==='flip')ev.target.classList.remove('anim');});
 const BOARD=728;
 function clothURL(pz,cb){ // the board's cloth as an image the tiles can share
-  if(URLS.has(pz.id)){cb(URLS.get(pz.id));return;}
-  later(()=>{const c=cloth(pz,BOARD,BOARD),fin=u=>{URLS.set(pz.id,u);cb(u);};
+  if(URLS.has(pz.id)){cb(URLS.get(pz.id),SOFT.get(pz.id));return;}
+  later(()=>{const c=cloth(pz,BOARD,BOARD);let soft='';
+    try{const k=pz.n*5,t=document.createElement('canvas');t.width=t.height=k;const x=t.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(c,0,0,k,k);soft=t.toDataURL('image/png');}catch(e){}
+    const fin=u=>{URLS.set(pz.id,u);SOFT.set(pz.id,soft);cb(u,soft);};
     try{c.toBlob(b=>{if(b)fin(URL.createObjectURL(b));else fin(c.toDataURL('image/jpeg',.9));},'image/jpeg',.92);}catch(e){fin(c.toDataURL('image/jpeg',.9));}});
 }
 function trimCloth(keep){ // board-size cloths are big, so only the one in play stays in memory
   for(const [k,c] of CV){if(k.endsWith(':'+BOARD+'x'+BOARD)&&k.split(':')[0]!==String(keep)){c.width=c.height=0;CV.delete(k);}}
-  for(const [id,u] of URLS){if(String(id)!==String(keep)){try{if(u.slice(0,5)==='blob:')URL.revokeObjectURL(u);}catch(e){}URLS.delete(id);}}
+  for(const [id,u] of URLS){if(String(id)!==String(keep)){try{if(u.slice(0,5)==='blob:')URL.revokeObjectURL(u);}catch(e){}URLS.delete(id);SOFT.delete(id);}}
 }
 function lightGround(pz){const n=parseInt(pz.cloth.pal[0].slice(1),16);return (.2126*(n>>16)+.7152*((n>>8)&255)+.0722*(n&255))/255>.55;}
 function tones(pz){ // the cloth's average colour in every cell, shown until the cloth image is ready
@@ -694,9 +696,9 @@ function openPuzzle(pz){
   $('btnBack').setAttribute('aria-label',tr('all'));$('btnPrev').setAttribute('aria-label',tr('prev'));$('btnNext').setAttribute('aria-label',tr('nextq'));$('btnList').setAttribute('aria-label',tr('clues'));$('btnMenu').setAttribute('aria-label',tr('help'));$('btnListX').setAttribute('aria-label',tr('close'));
   const tray=$('tray'),g=$('grid');
   tray.className='tray'+(p.done?' done':'');tray.style.setProperty('--n',m.n);tray.style.setProperty('--kg',pz.cloth.pal[0]);
-  const lg=lightGround(pz);tray.style.setProperty('--kt',lg?'#17131C':'#FFF9EA');tray.style.setProperty('--ko',lg?'#FFF9EA':'#17131C'); // letters on cloth: one ink per bolt, outlined in the opposite tone
-  if(URLS.has(pz.id))tray.style.setProperty('--cloth','url("'+URLS.get(pz.id)+'")');
-  else{tray.style.removeProperty('--cloth');clothURL(pz,u=>{if(G&&G.pz===pz)tray.style.setProperty('--cloth','url("'+u+'")');});}
+  const setCloth=(u,sf)=>{tray.style.setProperty('--cloth','url("'+u+'")');if(sf)tray.style.setProperty('--soft','url("'+sf+'")');};
+  if(URLS.has(pz.id))setCloth(URLS.get(pz.id),SOFT.get(pz.id));
+  else{tray.style.removeProperty('--cloth');tray.style.removeProperty('--soft');clothURL(pz,(u,sf)=>{if(G&&G.pz===pz)setCloth(u,sf);});}
   fit();g.innerHTML='';
   m.cells.forEach((c,i)=>{
     const el=document.createElement('div');el.className='c'+(c.blk?' blk':'')+(c.tqA||c.tqD?' q':'');
